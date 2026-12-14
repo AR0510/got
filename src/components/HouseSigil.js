@@ -8,6 +8,8 @@ export default function HouseSigil({ houseId, className = "h-10 w-10" }) {
       greyjoy: "#38bdf8",
       tyrell: "#4ade80",
       martell: "#fb923c",
+      bolton: "#fb7185",
+      "nights-watch": "#93c5fd",
       independent: "#c4b5fd",
     }[houseId] || "#fbbf24";
 
@@ -79,6 +81,22 @@ export default function HouseSigil({ houseId, className = "h-10 w-10" }) {
           stroke={strokeColor}
           strokeWidth="2"
           strokeLinecap="round"
+        />
+      )}
+      {houseId === "bolton" && (
+        <path
+          d="M23 20L41 44M41 20L23 44M32 18V46"
+          stroke={strokeColor}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      )}
+      {houseId === "nights-watch" && (
+        <path
+          d="M32 17C26 22 24 30 27 38L32 45L37 38C40 30 38 22 32 17ZM24 28L32 31L40 28"
+          stroke={strokeColor}
+          strokeWidth="2"
+          strokeLinejoin="round"
         />
       )}
       {houseId === "independent" && (

@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import HouseSigil from "./HouseSigil";
+import CharacterCard from "./CharacterCard";
 
 export default function CharactersDirectory({
   characters,
@@ -161,44 +160,11 @@ export default function CharactersDirectory({
       ) : (
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredCharacters.map((character) => (
-            <Link
+            <CharacterCard
               key={character.slug}
-              href={`/characters/${character.slug}`}
-              className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
-            >
-              <article className="flex h-full flex-col justify-between border border-white/10 bg-[#101318] p-6 transition duration-200 group-hover:border-amber-500/60">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs tracking-[0.2em] text-amber-400">
-                        {character.houseName.toUpperCase()}
-                      </p>
-                      <h2 className="mt-1.5 text-xl font-semibold text-white group-hover:text-amber-300">
-                        {character.name}
-                      </h2>
-                      <p className="mt-1 text-xs text-gray-400">
-                        {character.title}
-                      </p>
-                    </div>
-                    <HouseSigil
-                      houseId={character.houseId}
-                      className="h-11 w-11 shrink-0"
-                    />
-                  </div>
-
-                  <p className="mt-4 text-sm leading-7 text-gray-300">
-                    {character.whatTheyDo}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-gray-400">
-                  <span>{kingdomNameMap[character.kingdomSlug] || "Westeros"}</span>
-                  <span className="font-semibold tracking-[0.15em] text-amber-400">
-                    PROFILE →
-                  </span>
-                </div>
-              </article>
-            </Link>
+              character={character}
+              footerLeft={kingdomNameMap[character.kingdomSlug] || "Westeros"}
+            />
           ))}
         </div>
       )}

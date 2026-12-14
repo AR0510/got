@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CharacterCard from "../components/CharacterCard";
 import HouseSigil from "../components/HouseSigil";
 import RegionAtmosphere from "../components/RegionAtmosphere";
 import { CHARACTERS, HOUSES, KINGDOMS } from "../data/gotData";
@@ -160,41 +161,11 @@ export default function Home() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredCharacters.map((character) => (
-              <Link
+              <CharacterCard
                 key={character.slug}
-                href={`/characters/${character.slug}`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
-              >
-                <article className="flex h-full flex-col justify-between border border-white/10 bg-[#0b0d11] p-6 transition duration-200 group-hover:border-amber-500/60">
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="text-xs tracking-[0.2em] text-amber-400">
-                          {character.houseName.toUpperCase()}
-                        </p>
-                        <h3 className="mt-1.5 text-xl font-semibold text-white group-hover:text-amber-300">
-                          {character.name}
-                        </h3>
-                        <p className="mt-1 text-xs text-gray-400">
-                          {character.title}
-                        </p>
-                      </div>
-                      <HouseSigil
-                        houseId={character.houseId}
-                        className="h-11 w-11 shrink-0"
-                      />
-                    </div>
-
-                    <p className="mt-4 text-sm leading-7 text-gray-300">
-                      {character.whatTheyDo}
-                    </p>
-                  </div>
-
-                  <p className="mt-5 border-t border-white/10 pt-4 text-xs italic text-gray-400">
-                    &ldquo;{character.quote}&rdquo;
-                  </p>
-                </article>
-              </Link>
+                character={character}
+                footerLeft={character.role}
+              />
             ))}
           </div>
         </div>
@@ -210,7 +181,7 @@ export default function Home() {
             Browse by House Allegiance
           </h2>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {HOUSES.map((house) => (
               <Link
                 key={house.id}

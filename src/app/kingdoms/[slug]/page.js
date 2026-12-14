@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import HouseSigil from "../../../components/HouseSigil";
+import CharacterCard from "../../../components/CharacterCard";
 import RegionAtmosphere from "../../../components/RegionAtmosphere";
 import {
   KINGDOMS,
@@ -165,39 +165,12 @@ export default async function KingdomDetailPage({ params }) {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {characters.map((character) => (
-              <Link
+              <CharacterCard
                 key={character.slug}
-                href={`/characters/${character.slug}`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
-              >
-                <article className="flex h-full flex-col justify-between border border-white/10 bg-[#0b0d11] p-6 transition group-hover:border-amber-500/60">
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-xs tracking-[0.2em] text-amber-400">
-                          {character.houseName.toUpperCase()}
-                        </p>
-                        <h3 className="mt-1 text-xl font-semibold text-white group-hover:text-amber-300">
-                          {character.name}
-                        </h3>
-                      </div>
-                      <HouseSigil
-                        houseId={character.houseId}
-                        className="h-10 w-10 shrink-0"
-                      />
-                    </div>
-                    <p className="mt-2 text-xs text-gray-400">
-                      {character.title}
-                    </p>
-                    <p className="mt-4 text-sm leading-7 text-gray-300">
-                      {character.whatTheyDo}
-                    </p>
-                  </div>
-                  <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-amber-400">
-                    VIEW CHARACTER →
-                  </p>
-                </article>
-              </Link>
+                character={character}
+                footerLeft={character.role}
+                footerRight="VIEW CHARACTER →"
+              />
             ))}
           </div>
         </div>

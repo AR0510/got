@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CharacterCard from "../../components/CharacterCard";
 import RegionAtmosphere from "../../components/RegionAtmosphere";
 import { CHARACTERS } from "../../data/gotData";
 
@@ -77,22 +78,11 @@ export default function IronThronePage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {claimants.map((character) => (
-              <Link
+              <CharacterCard
                 key={character.slug}
-                href={`/characters/${character.slug}`}
-                className="group block border border-white/10 bg-[#101318] p-6 transition hover:border-amber-500/60"
-              >
-                <p className="text-xs tracking-[0.2em] text-amber-400">
-                  {character.houseName.toUpperCase()}
-                </p>
-                <h3 className="mt-2 text-xl font-semibold text-white group-hover:text-amber-300">
-                  {character.name}
-                </h3>
-                <p className="mt-1 text-xs text-gray-400">{character.title}</p>
-                <p className="mt-4 text-sm leading-7 text-gray-300">
-                  {character.whatTheyDo}
-                </p>
-              </Link>
+                character={character}
+                footerLeft={character.role}
+              />
             ))}
           </div>
         </div>

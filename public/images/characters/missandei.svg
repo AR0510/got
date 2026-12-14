@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <radialGradient id="glow-missandei" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#210b0e" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#090b0e" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#glow-missandei)" />
+  <rect x="18" y="18" width="564" height="414" fill="none" stroke="#ef4444" stroke-opacity="0.28" stroke-width="1.5" />
+  <rect x="28" y="28" width="544" height="394" fill="none" stroke="#fca5a5" stroke-opacity="0.12" stroke-width="1" />
+  <circle cx="300" cy="215" r="138" fill="none" stroke="#ef4444" stroke-opacity="0.22" stroke-width="1.2" />
+  
+      <path d="M210 410 C215 320 250 285 300 285 C350 285 385 320 390 410 Z" fill="rgba(10,12,16,0.9)" stroke="#ef4444" stroke-width="2"/>
+      <ellipse cx="300" cy="215" rx="44" ry="54" fill="rgba(15,18,24,0.95)" stroke="#ef4444" stroke-width="2"/>
+    
+          <path d="M252 195 C242 238 242 292 258 325 M348 195 C358 238 358 292 342 325" stroke="#fca5a5" stroke-width="2" fill="none" opacity="0.75"/>
+          <circle cx="300" cy="316" r="11" stroke="#fca5a5" stroke-width="1.8" fill="rgba(255,255,255,0.05)"/>
+        
+  <text x="300" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#fca5a5" fill-opacity="0.72">MI</text>
+</svg>

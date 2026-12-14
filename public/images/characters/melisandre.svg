@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <radialGradient id="glow-melisandre" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#1b1609" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#090b0e" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#glow-melisandre)" />
+  <rect x="18" y="18" width="564" height="414" fill="none" stroke="#eab308" stroke-opacity="0.28" stroke-width="1.5" />
+  <rect x="28" y="28" width="544" height="394" fill="none" stroke="#fef08a" stroke-opacity="0.12" stroke-width="1" />
+  <circle cx="300" cy="215" r="138" fill="none" stroke="#eab308" stroke-opacity="0.22" stroke-width="1.2" />
+  
+      <path d="M210 410 C215 320 250 285 300 285 C350 285 385 320 390 410 Z" fill="rgba(10,12,16,0.9)" stroke="#eab308" stroke-width="2"/>
+      <ellipse cx="300" cy="215" rx="44" ry="54" fill="rgba(15,18,24,0.95)" stroke="#eab308" stroke-width="2"/>
+    
+          <path d="M300 98 C275 132 268 158 300 185 C332 158 325 132 300 98 Z" fill="rgba(239,68,68,0.28)" stroke="#fb7185" stroke-width="2"/>
+          <polygon points="300,285 310,305 300,325 290,305" fill="rgba(239,68,68,0.65)" stroke="#fda4af" stroke-width="1.6"/>
+        
+  <text x="300" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#fef08a" fill-opacity="0.72">ME</text>
+</svg>

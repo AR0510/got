@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import HouseSigil from "../../../components/HouseSigil";
@@ -48,26 +49,42 @@ export default async function CharacterDetailPage({ params }) {
         </Link>
 
         {/* Header */}
-        <header className="mt-8 border border-white/10 bg-[#101318] p-8 md:p-10">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
-            <div>
-              <p className="text-xs tracking-[0.3em] text-amber-400">
-                {character.houseName.toUpperCase()} · {character.role.toUpperCase()}
-              </p>
-              <h1 className="mt-2 text-4xl font-bold tracking-wide md:text-5xl">
-                {character.name}
-              </h1>
-              <p className="mt-2 text-sm text-gray-300">{character.title}</p>
-            </div>
-            <HouseSigil
-              houseId={character.houseId}
-              className="h-16 w-16 shrink-0"
+        <header className="mt-8 grid gap-8 border border-white/10 bg-[#101318] p-6 md:grid-cols-[240px_1fr] md:p-8">
+          <div className="relative aspect-[3/4] w-full overflow-hidden border border-white/10 bg-[#090b0e]">
+            <Image
+              src={character.image}
+              alt={`${character.name} portrait`}
+              fill
+              priority
+              unoptimized={character.image.endsWith(".svg")}
+              sizes="(max-width: 768px) 100vw, 240px"
+              className="object-cover object-top"
             />
           </div>
 
-          <blockquote className="mt-7 border-l-2 border-amber-500 pl-5 text-base italic text-amber-100/90">
-            &ldquo;{character.quote}&rdquo;
-          </blockquote>
+          <div className="flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs tracking-[0.3em] text-amber-400">
+                    {character.houseName.toUpperCase()} · {character.role.toUpperCase()}
+                  </p>
+                  <h1 className="mt-2 text-4xl font-bold tracking-wide md:text-5xl">
+                    {character.name}
+                  </h1>
+                  <p className="mt-2 text-sm text-gray-300">{character.title}</p>
+                </div>
+                <HouseSigil
+                  houseId={character.houseId}
+                  className="h-14 w-14 shrink-0"
+                />
+              </div>
+
+              <blockquote className="mt-7 border-l-2 border-amber-500 pl-5 text-base italic text-amber-100/90">
+                &ldquo;{character.quote}&rdquo;
+              </blockquote>
+            </div>
+          </div>
         </header>
 
         {/* Story & Role */}
